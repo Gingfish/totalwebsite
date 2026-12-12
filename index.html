@@ -4,128 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Whaleisland — 独立创作者门户</title>
+  <script>
+    // GitHub Pages 项目站点部署在仓库路径下（https://gingfish.github.io/totalwebsite/），
+    // 而不是域名根目录。HTTP(S) 访问时统一加仓库基路径；本地 file:// 预览仍走相对路径。
+    (function setSiteBase() {
+      if (location.protocol === 'file:') return;
+      const repoBase = '/totalwebsite/';
+      const base = document.createElement('base');
+      base.href = location.pathname.startsWith(repoBase) ? repoBase : '/';
+      document.head.prepend(base);
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: [
-              'Inter',
-              '-apple-system',
-              'BlinkMacSystemFont',
-              '"Segoe UI"',
-              'Roboto',
-              '"PingFang SC"',
-              '"Hiragino Sans GB"',
-              '"Microsoft YaHei"',
-              'sans-serif'
-            ]
-          },
-          colors: {
-            canvas: '#09090B',
-            surface: '#111114',
-            surfaceHover: '#151519',
-            borderSubtle: '#27272A',
-            borderHover: '#52525B'
-          }
-        }
-      }
-    };
-  </script>
-  <style>
-    html, body {
-      background-color: #09090B;
-      color: #F4F4F5;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-    }
-  </style>
+  <script src="./config.js"></script>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body class="bg-canvas text-zinc-100 font-sans min-h-screen selection:bg-sky-500/20 selection:text-sky-200">
-
-  <!--
-  ========================================================================
-    站点数据配置区 (SITE_CONFIG)
-    说明：只需修改下方配置对象即可更新团队信息、成员博客与产品列表。
-  ========================================================================
-  -->
-  <script>
-    const SITE_CONFIG = {
-      // 1. 团队基础信息与右上角联系入口
-      team: {
-        name: "Whaleisland",
-        tagline: "两名独立创作者，构建实用工具、游戏与个人写作。",
-        contacts: [
-          {
-            label: "GitHub",
-            url: "https://github.com/your-team",
-            type: "github" // 支持 "github" | "email" | "x"
-          },
-          {
-            label: "Email",
-            url: "mailto:hello@example.com",
-            type: "email"
-          }
-        ]
-      },
-
-      // 2. 团队成员配置（严格保持 2 人对称展示）
-      // - avatarUrl 留空时自动使用 initials 作为极简首字母头像
-      // - blogUrl 点击整张卡片将在新标签页打开
-      members: [
-        {
-          name: "Gin",
-          initials: "G",
-          avatarUrl: "",
-          bio: "维护个人博客 blog.codegin.top，记录技术实践与独立产品开发，主导开发股票行情网站等多个在线产品。",
-          tags: ["全栈开发", "金融数据", "产品设计", "独立开发"],
-          blogUrl: "https://blog.codegin.top",
-          blogLabel: "Blog"
-        },
-        {
-          name: "cat",
-          initials: "C",
-          avatarUrl: "",
-          bio: "在个人博客 cat.codegin.top 分享日常思考与创作笔记，关注交互体验与轻量 Web 应用。",
-          tags: ["个人写作", "前端交互", "日常思考", "独立开发"],
-          blogUrl: "https://cat.codegin.top",
-          blogLabel: "Blog"
-        }
-      ],
-
-      // 3. 产品矩阵配置（可自由增删产品对象）
-      // - status: "online" (在线绿点) | "building" (开发中琥珀点) | "planned" (预留/规划中灰点)
-      // - url 留空 ("") 时卡片显示为预留占位状态，不可点击跳转
-      products: [
-        {
-          name: "股票行情网站",
-          status: "online",
-          statusText: "在线",
-          owner: "Gin 主导",
-          description: "实时股票行情与盘面数据看板，提供个股走势、板块异动与多周期趋势对比，帮助快速掌握市场动态。",
-          category: "金融数据 · 实用工具",
-          url: "https://cash.codegin.top",
-          ctaLabel: "访问网站"
-        },
-        {
-          name: "小游戏网站",
-          status: "online",
-          statusText: "在线",
-          owner: "Gin 主导",
-          description: "面向浏览器即开即玩的轻量小游戏合集，注重手感反馈、极简规则与零门槛的碎片化娱乐体验。",
-          category: "网页游戏 · 交互体验",
-          url: "https://game.codegin.top",
-          ctaLabel: "开始游玩"
-        }
-      ]
-    };
-  </script>
 
   <!-- 页面主容器：控制桌面端首屏紧凑比例与留白 -->
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-7 md:py-9">
@@ -159,175 +56,29 @@
     </main>
   </div>
 
-  <!-- 渲染逻辑 -->
-  <script>
-    (function renderHub() {
-      const { team, members, products } = SITE_CONFIG;
-
-      // 更新页面标题
-      if (team.name) {
-        document.title = `${team.name} — 独立创作者门户`;
-      }
-
-      // 图标 SVG 映射
-      const ICONS = {
-        github: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>`,
-        email: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>`,
-        x: `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`
-      };
-
-      // 渲染页眉
-      const headerEl = document.getElementById("site-header");
-      const contactLinksHtml = (team.contacts || []).map(item => `
-        <a
-          href="${item.url}"
-          target="${item.url.startsWith('mailto:') ? '_self' : '_blank'}"
-          rel="noopener noreferrer"
-          aria-label="${item.label}"
-          title="${item.label}"
-          class="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-surface border border-borderSubtle text-zinc-400 hover:text-zinc-100 hover:border-borderHover transition-colors duration-150"
-        >
-          ${ICONS[item.type] || ICONS.github}
-        </a>
-      `).join("");
-
-      headerEl.innerHTML = `
+  <!-- 外部链接 5 秒跳转确认 -->
+  <div id="external-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="external-confirm-title" aria-describedby="external-confirm-desc">
+    <div class="w-full max-w-md rounded-xl border border-borderSubtle bg-surface p-6 shadow-2xl">
+      <div class="flex items-start justify-between gap-4">
         <div>
-          <h1 class="text-lg sm:text-xl font-semibold tracking-tight text-zinc-50">
-            ${team.name}
-          </h1>
-          <p class="text-sm text-zinc-400 mt-1">
-            ${team.tagline}
+          <h2 id="external-confirm-title" class="text-base font-semibold text-zinc-100">即将离开本站</h2>
+          <p id="external-confirm-desc" class="mt-2 text-sm leading-relaxed text-zinc-400">
+            外部链接将在 <span id="external-countdown" aria-live="polite" class="font-medium text-zinc-100">5</span> 秒后打开，请确认这是你信任的网站。
           </p>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          ${contactLinksHtml}
-        </div>
-      `;
+        <button id="external-close" type="button" aria-label="关闭" class="-mr-1 -mt-1 rounded-md p-1 text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-sky-400/50">✕</button>
+      </div>
+      <p id="external-url" class="mt-4 break-all rounded-lg border border-borderSubtle bg-zinc-900/70 px-3 py-2 text-xs text-zinc-300"></p>
+      <div class="mt-4 h-1 overflow-hidden rounded-full bg-zinc-800">
+        <div id="external-progress" class="h-full w-full origin-left bg-sky-400 transition-transform duration-1000 ease-linear" style="transform: scaleX(1)"></div>
+      </div>
+      <div class="mt-5 flex items-center justify-end gap-2">
+        <button id="external-cancel" type="button" class="rounded-lg border border-borderSubtle bg-transparent px-3.5 py-2 text-sm text-zinc-300 transition-colors hover:border-borderHover hover:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-sky-400/50">取消</button>
+        <button id="external-continue" type="button" class="rounded-lg bg-sky-500 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-300/70">立即跳转</button>
+      </div>
+    </div>
+  </div>
 
-      // 渲染成员卡片
-      const membersEl = document.getElementById("members-grid");
-      membersEl.innerHTML = members.map(member => {
-        const avatarHtml = member.avatarUrl
-          ? `<img src="${member.avatarUrl}" alt="${member.name}" class="w-9 h-9 rounded-full object-cover border border-borderSubtle shrink-0" />`
-          : `<div class="w-9 h-9 rounded-full bg-zinc-900 border border-borderSubtle flex items-center justify-center text-sm font-medium text-zinc-200 shrink-0">${member.initials}</div>`;
-
-        const tagsHtml = (member.tags || []).map(tag => `
-          <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs text-zinc-300 bg-zinc-900/90 border border-borderSubtle">
-            ${tag}
-          </span>
-        `).join("");
-
-        return `
-          <a
-            href="${member.blogUrl}"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="group block p-5 rounded-xl bg-surface border border-borderSubtle hover:bg-surfaceHover hover:border-borderHover transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-sky-400/50"
-          >
-            <div class="flex items-center justify-between gap-3">
-              <div class="flex items-center gap-3 min-w-0">
-                ${avatarHtml}
-                <h3 class="text-base font-medium text-zinc-100 group-hover:text-white truncate">
-                  ${member.name}
-                </h3>
-              </div>
-              <span class="inline-flex items-center gap-1 text-xs font-medium text-zinc-400 group-hover:text-sky-300 shrink-0 transition-colors duration-150">
-                <span>${member.blogLabel || "Blog"}</span>
-                <span class="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
-              </span>
-            </div>
-
-            <p class="mt-3 text-sm text-zinc-400 leading-relaxed">
-              ${member.bio}
-            </p>
-
-            <div class="mt-4 flex flex-wrap gap-1.5">
-              ${tagsHtml}
-            </div>
-          </a>
-        `;
-      }).join("");
-
-      // 状态指示灯样式映射
-      const STATUS_STYLES = {
-        online: {
-          dot: "bg-emerald-400",
-          ring: "ring-2 ring-emerald-400/20"
-        },
-        building: {
-          dot: "bg-amber-400",
-          ring: "ring-2 ring-amber-400/20"
-        },
-        planned: {
-          dot: "bg-zinc-600",
-          ring: ""
-        }
-      };
-
-      // 渲染产品矩阵卡片
-      const productsEl = document.getElementById("products-grid");
-      productsEl.innerHTML = products.map(product => {
-        const hasUrl = Boolean(product.url && product.url.trim());
-        const statusStyle = STATUS_STYLES[product.status] || STATUS_STYLES.planned;
-
-        const cardContent = `
-          <div class="flex items-start justify-between gap-3">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span
-                class="w-2 h-2 rounded-full shrink-0 ${statusStyle.dot} ${statusStyle.ring}"
-                title="${product.statusText || ''}"
-                aria-label="状态：${product.statusText || product.status}"
-              ></span>
-              <h3 class="text-base font-medium text-zinc-100 truncate">
-                ${product.name}
-              </h3>
-            </div>
-            <span class="inline-flex items-center px-2 py-0.5 rounded text-xs text-zinc-400 bg-zinc-900/80 border border-borderSubtle shrink-0">
-              ${product.owner}
-            </span>
-          </div>
-
-          <p class="mt-2.5 text-sm text-zinc-400 leading-relaxed flex-1">
-            ${product.description}
-          </p>
-
-          <div class="mt-4 pt-3 border-t border-borderSubtle/70 flex items-center justify-between gap-3">
-            <span class="text-xs text-zinc-500 truncate">
-              ${product.category}
-            </span>
-            ${hasUrl
-              ? `<span class="inline-flex items-center gap-1 text-xs font-medium text-zinc-300 group-hover:text-sky-300 shrink-0 transition-colors duration-150">
-                  <span>${product.ctaLabel || "访问网站"}</span>
-                  <span class="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true">↗</span>
-                </span>`
-              : `<span class="inline-flex items-center text-xs text-zinc-500 shrink-0">
-                  ${product.ctaLabel || "即将上线"}
-                </span>`
-            }
-          </div>
-        `;
-
-        if (hasUrl) {
-          return `
-            <a
-              href="${product.url}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="group flex flex-col p-5 rounded-xl bg-surface border border-borderSubtle hover:bg-surfaceHover hover:border-borderHover transition-colors duration-150 focus:outline-none focus:ring-1 focus:ring-sky-400/50"
-            >
-              ${cardContent}
-            </a>
-          `;
-        }
-
-        return `
-          <div class="flex flex-col p-5 rounded-xl bg-surface/60 border border-borderSubtle/70">
-            ${cardContent}
-          </div>
-        `;
-      }).join("");
-    })();
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
