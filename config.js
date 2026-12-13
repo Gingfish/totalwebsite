@@ -26,14 +26,10 @@ tailwind.config = {
   }
 };
 
-/*
-========================================================================
-  站点数据配置区 (SITE_CONFIG)
-  说明：只需修改下方配置对象即可更新团队信息、成员博客与产品列表。
-========================================================================
-*/
+/* 数据配置 */
+
 const SITE_CONFIG = {
-  // 1. 团队基础信息与右上角联系入口
+  // 1. 团队基础信息
   team: {
     name: "Whaleisland",
     tagline: "两名独立创作者，构建实用工具、游戏与个人写作。",
@@ -41,7 +37,7 @@ const SITE_CONFIG = {
       {
         label: "GitHub",
         url: "https://github.com/your-team",
-        type: "github" // 支持 "github" | "email" | "x"
+        type: "github" // 支持 "github" "email" "x"
       },
       {
         label: "Email",
@@ -51,7 +47,7 @@ const SITE_CONFIG = {
     ]
   },
 
-  // 2. 团队成员配置（严格保持 2 人对称展示）
+  // 团队成员
   // - avatarUrl 留空时自动使用 initials 作为极简首字母头像
   // - blogUrl 点击整张卡片将在新标签页打开
   members: [
@@ -75,9 +71,8 @@ const SITE_CONFIG = {
     }
   ],
 
-  // 3. 产品矩阵配置（可自由增删产品对象）
-  // - status: "online" (在线绿点) | "building" (开发中琥珀点) | "planned" (预留/规划中灰点)
-  // - url 留空 ("") 时卡片显示为预留占位状态，不可点击跳转
+  // 产品矩阵
+  // "online" (在线) "building" (开发中) "planned" (预留/规划中)
   products: [
     {
       name: "股票行情网站",

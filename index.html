@@ -5,8 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Whaleisland — 独立创作者门户</title>
   <script>
-    // GitHub Pages 项目站点部署在仓库路径下（https://gingfish.github.io/totalwebsite/），
-    // 而不是域名根目录。HTTP(S) 访问时统一加仓库基路径；本地 file:// 预览仍走相对路径。
+    // GitHub Pages 部署仓库路径（https://gingfish.github.io/totalwebsite/）
     (function setSiteBase() {
       if (location.protocol === 'file:') return;
       const repoBase = '/totalwebsite/';
@@ -24,16 +23,16 @@
 </head>
 <body class="bg-canvas text-zinc-100 font-sans min-h-screen selection:bg-sky-500/20 selection:text-sky-200">
 
-  <!-- 页面主容器：控制桌面端首屏紧凑比例与留白 -->
+  <!-- main -->
   <div class="max-w-5xl mx-auto px-5 sm:px-8 py-7 md:py-9">
 
-    <!-- 1. 顶部极简页眉 (Header) -->
+    <!-- Header -->
     <header id="site-header" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-borderSubtle"></header>
 
-    <!-- 主体内容区 -->
+    <!-- main -->
     <main class="mt-7 space-y-7">
 
-      <!-- 2. 团队成员区 (2 人对称双栏) -->
+      <!-- people -->
       <section aria-labelledby="heading-members">
         <div class="flex items-center justify-between mb-3">
           <h2 id="heading-members" class="text-xs font-medium tracking-wider text-zinc-500 uppercase">
@@ -43,7 +42,7 @@
         <div id="members-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- 3. 产品矩阵区 (网格卡片布局) -->
+      <!-- products -->
       <section aria-labelledby="heading-products">
         <div class="flex items-center justify-between mb-3">
           <h2 id="heading-products" class="text-xs font-medium tracking-wider text-zinc-500 uppercase">
