@@ -3,7 +3,42 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>Whaleisland — 独立创作者门户</title>
+  <meta name="description" content="Whaleisland 是 Gin 与 cat 两名独立创作者的门户，收录股票行情网站、浏览器小游戏、低压配电工具等实用产品，以及技术实践与个人写作。" />
+  <meta name="keywords" content="Whaleisland, 独立创作者, Gin, cat, 股票行情网站, 网页小游戏, 低压配电工具, 个人博客, 独立开发" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#09090B" />
+
+  <link rel="canonical" href="https://gingfish.github.io/totalwebsite/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Whaleisland" />
+  <meta property="og:title" content="Whaleisland — 独立创作者门户" />
+  <meta property="og:description" content="两名独立创作者 Gin 与 cat，构建实用工具、浏览器游戏与个人写作。了解团队成员与产品矩阵。" />
+  <meta property="og:url" content="https://gingfish.github.io/totalwebsite/" />
+  <meta property="og:image" content="https://gingfish.github.io/totalwebsite/image.png" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Whaleisland — 独立创作者门户" />
+  <meta name="twitter:description" content="两名独立创作者 Gin 与 cat，构建实用工具、浏览器游戏与个人写作。" />
+  <meta name="twitter:image" content="https://gingfish.github.io/totalwebsite/image.png" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Whaleisland",
+    "url": "https://gingfish.github.io/totalwebsite/",
+    "description": "由 Gin 与 cat 两名独立创作者维护的门户，分享实用工具、浏览器游戏与个人写作。",
+    "logo": "https://gingfish.github.io/totalwebsite/image.png",
+    "founders": [
+      { "@type": "Person", "name": "Gin", "url": "https://blog.codegin.top" },
+      { "@type": "Person", "name": "cat", "url": "https://cat.codegin.top" }
+    ]
+  }
+  </script>
+
   <script>
     // GitHub Pages 部署仓库路径（https://gingfish.github.io/totalwebsite/）
     (function setSiteBase() {
@@ -16,64 +51,114 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./config.js"></script>
   <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-canvas text-zinc-100 font-sans min-h-screen selection:bg-sky-500/20 selection:text-sky-200">
+<body id="top">
 
-  <!-- main -->
-  <div class="max-w-5xl mx-auto px-5 sm:px-8 py-7 md:py-9">
+  <a class="skip-link" href="#main-content" data-no-confirm>跳转到主要内容</a>
 
-    <!-- Header -->
-    <header id="site-header" class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-6 border-b border-borderSubtle"></header>
+  <div class="site-shell">
 
-    <!-- main -->
-    <main class="mt-7 space-y-7">
+    <main id="main-content">
 
-      <!-- people -->
-      <section aria-labelledby="heading-members">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="heading-members" class="text-xs font-medium tracking-wider text-zinc-500 uppercase">
-            团队成员
-          </h2>
+      <!-- Hero：品牌标志 + 唯一的 h1 -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <h1 id="hero-title" class="sr-only">Whaleisland — 独立创作者门户</h1>
+        <img
+          class="hero-logo"
+          src="./image.png"
+          alt="Whaleisland 品牌标志"
+          width="900"
+          height="649"
+          fetchpriority="high"
+          decoding="async"
+        />
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#members" data-no-confirm>认识团队</a>
+          <a class="btn btn-ghost" href="#products" data-no-confirm>浏览产品</a>
         </div>
-        <div id="members-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- products -->
-      <section aria-labelledby="heading-products">
-        <div class="flex items-center justify-between mb-3">
-          <h2 id="heading-products" class="text-xs font-medium tracking-wider text-zinc-500 uppercase">
-            产品矩阵
-          </h2>
+      <!-- 简介：为搜索引擎提供可抓取的正文内容 -->
+      <section class="intro" aria-labelledby="intro-title">
+        <h2 id="intro-title" class="sr-only">关于 Whaleisland</h2>
+        <p>
+          Whaleisland 由 <strong>Gin</strong> 与 <strong>cat</strong> 共同维护，聚焦独立开发与技术写作：
+          从实时股票行情看板、浏览器即开即玩的小游戏，到面向工程选型的低压配电工具，
+          我们持续把想法做成真正可用的在线产品，并在各自的博客记录过程中的经验与思考。
+        </p>
+      </section>
+
+      <!-- 团队成员 -->
+      <section id="members" class="content-section" aria-labelledby="heading-members">
+        <div class="section-heading">
+          <p class="eyebrow">People</p>
+          <h2 id="heading-members">团队成员</h2>
+          <p class="section-lead">两位创作者，各自的专注方向与博客。</p>
         </div>
-        <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        <div id="members-grid" class="card-grid">
+          <noscript>
+            <div class="noscript-card"><strong>Gin</strong> — 全栈开发、金融数据、产品设计、独立开发。<a href="https://blog.codegin.top">个人博客</a></div>
+            <div class="noscript-card"><strong>cat</strong> — 个人写作、前端交互、日常思考、独立开发。<a href="https://cat.codegin.top">个人博客</a></div>
+          </noscript>
+        </div>
+      </section>
+
+      <!-- 产品矩阵 -->
+      <section id="products" class="content-section" aria-labelledby="heading-products">
+        <div class="section-heading">
+          <p class="eyebrow">Products</p>
+          <h2 id="heading-products">产品矩阵</h2>
+          <p class="section-lead">在线运营的工具与游戏，点击卡片即可访问。</p>
+        </div>
+        <div id="products-grid" class="card-grid card-grid-products">
+          <noscript>
+            <div class="noscript-card"><strong>股票行情网站</strong> — 实时行情与盘面数据看板。<a href="https://cash.codegin.top">访问网站</a></div>
+            <div class="noscript-card"><strong>小游戏网站</strong> — 浏览器即开即玩的轻量小游戏合集。<a href="https://game.codegin.top">开始游玩</a></div>
+            <div class="noscript-card"><strong>低压配电工具网站</strong> — 面向选型场景的配电工具。<a href="https://gingfish.github.io/Elcchoose">访问网站</a></div>
+          </noscript>
+        </div>
       </section>
 
     </main>
+
+    <footer class="site-footer">
+      <p>© 2026 Whaleisland · 由 Gin 与 cat 独立维护</p>
+      <a href="#top" data-no-confirm>回到顶部 ↑</a>
+    </footer>
+
   </div>
 
+  <aside id="dock-taskbar" class="dock-taskbar" aria-label="浮动任务栏">
+    <button id="dock-handle" class="dock-handle" type="button" aria-label="拖动页面栏" title="拖动页面栏到屏幕四边吸附" data-tip="拖动页面栏">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>
+    </button>
+    <div id="dock-content" class="dock-content"></div>
+  </aside>
+
+  <div id="dock-context-menu" class="dock-context-menu" role="menu" aria-label="快捷菜单" hidden></div>
+
   <!-- 外部链接 5 秒跳转确认 -->
-  <div id="external-confirm" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-5 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="external-confirm-title" aria-describedby="external-confirm-desc">
-    <div class="w-full max-w-md rounded-xl border border-borderSubtle bg-surface p-6 shadow-2xl">
-      <div class="flex items-start justify-between gap-4">
+  <div id="external-confirm" class="dialog-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="external-confirm-title" aria-describedby="external-confirm-desc">
+    <div class="dialog-panel">
+      <div class="dialog-top">
         <div>
-          <h2 id="external-confirm-title" class="text-base font-semibold text-zinc-100">即将离开本站</h2>
-          <p id="external-confirm-desc" class="mt-2 text-sm leading-relaxed text-zinc-400">
-            外部链接将在 <span id="external-countdown" aria-live="polite" class="font-medium text-zinc-100">5</span> 秒后打开，请确认这是你信任的网站。
+          <h2 id="external-confirm-title" class="dialog-title">即将离开本站</h2>
+          <p id="external-confirm-desc" class="dialog-desc">
+            外部链接将在 <span id="external-countdown" aria-live="polite" class="dialog-count">5</span> 秒后打开，请确认这是你信任的网站。
           </p>
         </div>
-        <button id="external-close" type="button" aria-label="关闭" class="-mr-1 -mt-1 rounded-md p-1 text-zinc-500 transition-colors hover:bg-zinc-800 hover:text-zinc-200 focus:outline-none focus:ring-1 focus:ring-sky-400/50">✕</button>
+        <button id="external-close" type="button" aria-label="关闭" class="dialog-close">✕</button>
       </div>
-      <p id="external-url" class="mt-4 break-all rounded-lg border border-borderSubtle bg-zinc-900/70 px-3 py-2 text-xs text-zinc-300"></p>
-      <div class="mt-4 h-1 overflow-hidden rounded-full bg-zinc-800">
-        <div id="external-progress" class="h-full w-full origin-left bg-sky-400 transition-transform duration-1000 ease-linear" style="transform: scaleX(1)"></div>
-      </div>
-      <div class="mt-5 flex items-center justify-end gap-2">
-        <button id="external-cancel" type="button" class="rounded-lg border border-borderSubtle bg-transparent px-3.5 py-2 text-sm text-zinc-300 transition-colors hover:border-borderHover hover:text-zinc-100 focus:outline-none focus:ring-1 focus:ring-sky-400/50">取消</button>
-        <button id="external-continue" type="button" class="rounded-lg bg-sky-500 px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-sky-400 focus:outline-none focus:ring-1 focus:ring-sky-300/70">立即跳转</button>
+      <p id="external-url" class="dialog-url"></p>
+      <div class="dialog-progress"><div id="external-progress" class="dialog-progress-bar" style="transform: scaleX(1)"></div></div>
+      <div class="dialog-actions">
+        <button id="external-cancel" type="button" class="btn btn-ghost">取消</button>
+        <button id="external-continue" type="button" class="btn btn-primary">立即跳转</button>
       </div>
     </div>
   </div>
